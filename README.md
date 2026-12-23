@@ -105,7 +105,7 @@ ADDW_MIN 能过 ADDW，但在 Euro NCAP 低速长时分心（23、33 km/h）、�
 ```bash
 python -m pip install -r requirements.txt          # 版本范围；生成提交结果时用的精确版本见 requirements-lock.txt（Python 3.12+）
 python -I scripts/run_all.py                       # 全部结果、图，再跑 41 项 pytest，最后生成追溯矩阵，约 1–3 分钟
-python -I scripts/check_readme_numbers.py          # 核对本 README 里的数字与 results/、traceability.csv 一致
+python -I scripts/check_readme_numbers.py          # 核对本 README 里的结果数字与 results/、traceability.csv 一致
 ```
 
 `run_all.py` 会先跑完全部研究，再用 `--junitxml=results/pytest_junit.xml` 跑单元测试，最后建追溯矩阵，所以一步就得到最终的 `traceability.csv`。如果加 `--no-tests` 只跑研究，或者单独运行 `scripts/make_traceability.py` 而没有 JUnit 文件，矩阵里的单元测试行会写成“未运行”（脚本会提示）。

@@ -167,7 +167,7 @@
 
 ```bash
 python -I scripts/run_all.py                 # 全部结果、图，再跑 41 项 pytest，最后生成追溯矩阵并检查两个方向都无孤立项
-python -I scripts/check_readme_numbers.py    # 核对 README 里的数字与结果文件一致
+python -I scripts/check_readme_numbers.py    # 核对 README 里的结果数字与结果文件一致
 ```
 
 GitHub Actions 在 Ubuntu 和 Windows、Python 3.11 和 3.12 上重跑，并确认除 PNG 以外的结果文件与仓库逐字节一致。

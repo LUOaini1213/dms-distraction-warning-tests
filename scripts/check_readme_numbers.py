@@ -1,13 +1,15 @@
-"""Check that every number quoted in README.md is the one in the committed result files.
+"""Check that the result numbers quoted in README.md are the ones in the committed result files.
 
     python -I scripts/check_readme_numbers.py      # exit code 1 and a list of mismatches if README and results drift
 
 Each expected README snippet is rebuilt from results/*.csv, results/*.json, traceability.csv,
 regulation_requirements.csv and the test files, then searched for verbatim in README.md.
+Not covered: clause numbers, regulatory limits, design parameters and the free-text explanations of single events.
 """
 from __future__ import annotations
 
 import ast
+import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -156,6 +158,11 @@ def expected_snippets() -> list[str]:
     return out
 
 
+def quoted(snippet: str, text: str) -> bool:
+    """Verbatim match that does not start or end inside a longer number ('29 次' must not match '129 次')."""
+    return re.search(r"(?<![\d.])" + re.escape(snippet) + r"(?!\d)", text) is not None
+
+
 def main() -> int:
     readme = (ROOT / "README.md").read_text(encoding="utf-8").replace("**", "")
     lines = readme.splitlines()
@@ -166,7 +173,7 @@ def main() -> int:
             row = [ln for ln in lines if ln.startswith(f"| {cfg} |")]
             if not any(r.rstrip().endswith(" | " + cells + " |") for r in row):
                 missing.append(f"config table row {cfg}: expected '... | {cells} |'")
-        elif s not in readme:
+        elif not quoted(s, readme):
             missing.append(s)
     if missing:
         print(f"README.md: {len(missing)} number(s) do not match the result files:")

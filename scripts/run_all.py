@@ -57,6 +57,7 @@ def run_pytest() -> int:
 def main() -> int:
     run_tests = "--no-tests" not in sys.argv[1:]
     RES.mkdir(exist_ok=True)
+    (RES / "pytest_junit.xml").unlink(missing_ok=True)   # never carry verdicts of an earlier test run into the matrix
     t_start = time.perf_counter()
     # ------------------------------------------------------------------ 1 regulation cases, three presets
     reg = pd.DataFrame([evaluate(c, cfg) for cfg in (PROPOSED, ADDW_MIN, NAIVE) for c in regulation_cases(cfg)])
